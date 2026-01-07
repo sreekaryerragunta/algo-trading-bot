@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algo Trading Bot - AI-Powered Trading Intelligence</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">📈</span>
+            <span class="logo-text">AlgoBot</span>
+        </div>
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-btn" data-tab="signals">Signals</button>
+            <button class="nav-btn" data-tab="backtest">Backtest</button>
+            <button class="nav-btn" data-tab="news">News</button>
+            <button class="nav-btn" data-tab="chat">AI Chat</button>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Tab -->
+        <section class="tab-content active" id="dashboard">
+            <div class="dashboard-grid">
+                <!-- Chart Section -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <div class="stock-selector">
+                            <input type="text" id="symbolInput" placeholder="Enter symbol..." value="AAPL">
+                            <button class="btn btn-primary" id="loadStock">Load</button>
+                        </div>
+                        <div class="period-selector">
+                            <button class="period-btn active" data-period="1mo">1M</button>
+                            <button class="period-btn" data-period="3mo">3M</button>
+                            <button class="period-btn" data-period="6mo">6M</button>
+                            <button class="period-btn" data-period="1y">1Y</button>
+                        </div>
+                    </div>
+                    <div id="stockChart" class="chart-container"></div>
+                </div>
+
+                <!-- Stock Info -->
+                <div class="card info-card">
+                    <h3 class="card-title">Stock Info</h3>
+                    <div id="stockInfo" class="stock-info">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Quick Signals -->
+                <div class="card signals-card">
+                    <h3 class="card-title">Trading Signals</h3>
+                    <div id="quickSignals" class="quick-signals">
+                        <div class="loading">Loading signals...</div>
+                    </div>
+                </div>
+
+                <!-- Watchlist -->
+                <div class="card watchlist-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Watchlist</h3>
+                        <button class="btn btn-sm" id="addToWatchlist">+ Add</button>
+                    </div>
+                    <div id="watchlist" class="watchlist">
+                        <div class="loading">Loading watchlist...</div>
+                    </div>
+                </div>
+
+                <!-- Indicators -->
+                <div class="card indicators-card">
+                    <h3 class="card-title">Technical Indicators</h3>
+                    <div id="indicators" class="indicators-grid">
+                        <div class="loading">Loading indicators...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signals Tab -->
+        <section class="tab-content" id="signals">
+            <div class="signals-page">
+                <div class="card">
+                    <h2>Trading Signals Analysis</h2>
+                    <div class="signal-input">
+                        <input type="text" id="signalSymbol" placeholder="Enter symbol..." value="AAPL">
+                        <button class="btn btn-primary" id="getSignals">Analyze</button>
+                    </div>
+                    <div id="signalsResult" class="signals-result">
+                        <p class="text-muted">Enter a symbol to get trading signals</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Backtest Tab -->
+        <section class="tab-content" id="backtest">
+            <div class="backtest-page">
+                <div class="card">
+                    <h2>Strategy Backtester</h2>
+                    <div class="backtest-form">
+                        <div class="form-group">
+                            <label>Symbol</label>
+                            <input type="text" id="backtestSymbol" value="AAPL">
+                        </div>
+                        <div class="form-group">
+                            <label>Strategy</label>
+                            <select id="backtestStrategy">
+                                <option value="momentum">Momentum</option>
+                                <option value="mean_reversion">Mean Reversion</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Period</label>
+                            <select id="backtestPeriod">
+                                <option value="3mo">3 Months</option>
+                                <option value="6mo" selected>6 Months</option>
+                                <option value="1y">1 Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Initial Capital</label>
+                            <input type="number" id="backtestCapital" value="10000">
+                        </div>
+                        <button class="btn btn-primary btn-lg" id="runBacktest">Run Backtest</button>
+                    </div>
+                    <div id="backtestResult" class="backtest-result">
+                        <p class="text-muted">Configure and run a backtest to see results</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Tab -->
+        <section class="tab-content" id="news">
+            <div class="news-page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Market News & Sentiment</h2>
+                        <div class="news-filter">
+                            <input type="text" id="newsSymbol" placeholder="Filter by symbol...">
+                            <button class="btn btn-primary" id="filterNews">Filter</button>
+                        </div>
+                    </div>
+                    <div id="newsFeed" class="news-feed">
+                        <div class="loading">Loading news...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Tab -->
+        <section class="tab-content" id="chat">
+            <div class="chat-page">
+                <div class="card chat-card">
+                    <div class="chat-header">
+                        <h2>AI Market Assistant</h2>
+                        <span class="chat-badge">Powered by Gemini</span>
+                    </div>
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-message bot">
+                            <div class="message-content">
+                                Hello! I'm your AI market assistant. Ask me anything about stocks, trading strategies, or market analysis.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask about markets, stocks, or trading..." class="chat-input">
+                        <button class="btn btn-primary" id="sendChat">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <button class="mobile-nav-btn active" data-tab="dashboard">
+            <span class="icon">📊</span>
+            <span>Dashboard</span>
+        </button>
+        <button class="mobile-nav-btn" data-tab="signals">
+            <span class="icon">📡</span>
+            <span>Signals</span>
+        </button>
+        <button class="mobile-nav-btn" data-tab="backtest">
+            <span class="icon">📈</span>
+            <span>Backtest</span>
+        </button>
+        <button class="mobile-nav-btn" data-tab="news">
+            <span class="icon">📰</span>
+            <span>News</span>
+        </button>
+        <button class="mobile-nav-btn" data-tab="chat">
+            <span class="icon">🤖</span>
+            <span>AI Chat</span>
+        </button>
+    </nav>
+
+    <script src="js/api.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
